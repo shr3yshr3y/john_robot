@@ -1,0 +1,171 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="John">
+    <link name="base_link">
+        <inertial>
+            <origin xyz="0.0027258478468705134 -0.0027178267743989447 0.01989565778364946" rpy="0.0 0.0 0.0" />
+            <mass value="1.02545579984769" />
+            <inertia ixx="0.0022592421081200327" iyy="0.004162720341242037" izz="0.005917371774437665" ixy="-9.202101140700905e-05" iyz="-9.006438058647809e-06" ixz="3.0766137612043515e-06" />
+        </inertial>
+        <visual name="base_link_visual">
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+            <geometry>
+                <mesh filename="meshes/base_link.stl" scale="0.001 0.001 0.001" />
+            </geometry>
+            <material name="base_link_material">
+                <color rgba="0.8 0.8 0.8 1.0"/>
+            </material>
+        </visual>
+        <collision name="base_link_collision">
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+            <geometry>
+                <mesh filename="meshes/col_base_link.stl" scale="0.001 0.001 0.001" />
+            </geometry>
+        </collision>
+    </link>
+    
+    <link name="caster_wheel">
+        <inertial>
+            <origin xyz="-5.048342522346871e-06 -0.01949854214077153 -0.004641090900208282" rpy="0.0 -0.0 0.0" />
+            <mass value="0.03327560049561632" />
+            <inertia ixx="3.3916335234764853e-06" iyy="1.5258411443273368e-06" izz="3.624099253413381e-06" ixy="-8.543426718822903e-12" iyz="-9.168930133705591e-10" ixz="4.403955149995519e-10" />
+        </inertial>
+        <visual name="caster_wheel_visual">
+            <origin xyz="0.065 -0.0195 0.0" rpy="0.0 -0.0 0.0" />
+            <geometry>
+                <mesh filename="meshes/caster_wheel.stl" scale="0.001 0.001 0.001" />
+            </geometry>
+            <material name="caster_wheel_material">
+                <color rgba="0.2 0.2 0.2 1.0"/>
+            </material>
+        </visual>
+        <collision name="caster_wheel_collision">
+            <origin xyz="0.065 -0.0195 0.0" rpy="0.0 -0.0 0.0" />
+            <geometry>
+                <mesh filename="meshes/col_caster_wheel.stl" scale="0.001 0.001 0.001" />
+            </geometry>
+        </collision>
+    </link>
+    
+    <link name="left_wheel">
+        <inertial>
+            <origin xyz="8.875706569710928e-10 -2.45510197309784e-07 0.005388945275263541" rpy="0.0 -0.0 0.0" />
+            <mass value="0.0468302749616693" />
+            <inertia ixx="2.044557116719721e-05" iyy="2.044555394617849e-05" izz="3.541240860411484e-05" ixy="-9.974659986866641e-18" iyz="-1.0783545199366876e-10" ixz="6.922468240994073e-14" />
+        </inertial>
+        <visual name="left_wheel_visual">
+            <origin xyz="-0.04999999999999999 0.019000000022351735 -0.12069999999999999" rpy="1.5707963267948966 -3.0062967483075443e-61 0.0" />
+            <geometry>
+                <mesh filename="meshes/left_wheel.stl" scale="0.001 0.001 0.001" />
+            </geometry>
+            <material name="wheel_material">
+                <color rgba="0.1 0.1 0.1 1.0"/>
+            </material>
+        </visual>
+        <collision name="left_wheel_collision">
+            <origin xyz="-0.04999999999999999 0.019000000022351735 -0.12069999999999999" rpy="1.5707963267948966 -3.0062967483075443e-61 0.0" />
+            <geometry>
+                <mesh filename="meshes/col_left_wheel.stl" scale="0.001 0.001 0.001" />
+            </geometry>
+        </collision>
+    </link>
+    
+    <link name="right_wheel">
+        <inertial>
+            <origin xyz="8.875706836164454e-10 2.4551019828900066e-07 0.005388945290201139" rpy="0.0 -0.0 0.0" />
+            <mass value="0.04683027491507803" />
+            <inertia ixx="2.044557113534194e-05" iyy="2.0445553914323004e-05" izz="3.541240856142465e-05" ixy="1.0055975149803054e-17" iyz="1.0783545221050919e-10" ixz="6.922470951499504e-14" />
+        </inertial>
+        <visual name="right_wheel_visual">
+            <origin xyz="-0.04999999999999992 -0.019000000022351762 -0.1207" rpy="1.5707963267948961 9.93779851303818e-32 -1.232595164407833e-32" />
+            <geometry>
+                <mesh filename="meshes/right_wheel.stl" scale="0.001 0.001 0.001" />
+            </geometry>
+            <material name="wheel_material">
+                <color rgba="0.1 0.1 0.1 1.0"/>
+            </material>
+        </visual>
+        <collision name="right_wheel_collision">
+            <origin xyz="-0.04999999999999992 -0.019000000022351762 -0.1207" rpy="1.5707963267948961 9.93779851303818e-32 -1.232595164407833e-32" />
+            <geometry>
+                <mesh filename="meshes/col_right_wheel.stl" scale="0.001 0.001 0.001" />
+            </geometry>
+        </collision>
+    </link>
+    
+    <link name="Lidar_assembly">
+        <inertial>
+            <origin xyz="0.014196981186176093 0.014085418613193486 0.015067753519096989" rpy="0.0 -0.0 0.0" />
+            <mass value="0.12402437803339533" />
+            <inertia ixx="2.426847044372394e-05" iyy="2.4055452265510293e-05" izz="2.609509419464461e-05" ixy="-2.4971681718389973e-07" iyz="-2.0078229493289555e-08" ixz="1.4057301004436346e-07" />
+        </inertial>
+        <visual name="Lidar_assembly_visual">
+            <origin xyz="0.007781320000000045 0.01773416999999995 -0.04768441665523544" rpy="7.51919495891087e-18 1.3877787808218317e-17 6.162975822039168e-33" />
+            <geometry>
+                <mesh filename="meshes/Lidar_assessembly.stl" scale="0.001 0.001 0.001" />
+            </geometry>
+            <material name="lidar_material">
+                <color rgba="0.2 0.8 0.2 1.0"/>
+            </material>
+        </visual>
+        <collision name="Lidar_assembly_collision">
+            <origin xyz="0.007781320000000045 0.01773416999999995 -0.04768441665523544" rpy="7.51919495891087e-18 1.3877787808218317e-17 6.162975822039168e-33" />
+            <geometry>
+                <mesh filename="meshes/col_lidar.stl" scale="0.001 0.001 0.001" />
+            </geometry>
+        </collision>
+    </link>
+    
+    <!-- Joints -->
+    <joint name="base_to_caster" type="fixed">
+        <origin xyz="-0.065 0.0195 0.0" rpy="0.0 -0.0 0.0" />
+        <parent link="base_link" />
+        <child link="caster_wheel" />
+    </joint>
+    
+    <joint name="base_to_lidar" type="fixed">
+        <origin xyz="-0.01408132 -0.01408417 0.047676550000000005" rpy="0.0 -0.0 0.0" />
+        <parent link="base_link" />
+        <child link="Lidar_assembly" />
+    </joint>
+    
+    <joint name="base_to_left_wheel" type="continuous">
+        <origin xyz="0.05 0.0757 0.01875" rpy="-1.5707963267948966 -0.0 0.0" />
+        <parent link="base_link" />
+        <child link="left_wheel" />
+        <axis xyz="0.0 0.0 1.0" />
+    </joint>
+    
+    <joint name="base_to_right_wheel" type="continuous">
+        <origin xyz="0.05 -0.0757 0.01875" rpy="1.5707963267948966 -0.0 0.0" />
+        <parent link="base_link" />
+        <child link="right_wheel" />
+        <axis xyz="0.0 0.0 1.0" />
+    </joint>
+
+    <!-- Gazebo Properties -->
+    <gazebo reference="caster_wheel">
+        <mu1>0.0</mu1>
+        <mu2>0.0</mu2>
+        <material>Gazebo/Grey</material>
+    </gazebo>
+    
+    <gazebo reference="left_wheel">
+        <mu1>1.0</mu1>
+        <mu2>1.0</mu2>
+        <material>Gazebo/Black</material>
+    </gazebo>
+    
+    <gazebo reference="right_wheel">
+        <mu1>1.0</mu1>
+        <mu2>1.0</mu2>
+        <material>Gazebo/Black</material>
+    </gazebo>
+    
+    <gazebo reference="base_link">
+        <material>Gazebo/White</material>
+    </gazebo>
+    
+    <gazebo reference="Lidar_assembly">
+        <material>Gazebo/Green</material>
+    </gazebo>
+</robot>
