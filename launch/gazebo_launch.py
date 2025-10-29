@@ -51,6 +51,9 @@ def generate_launch_description():
     # Get robot description with processed mesh paths
     pkg_john_robot_path = get_package_share_directory('john_robot')
     mesh_dir = os.path.join(pkg_john_robot_path, 'urdf', 'meshes')
+    # Path to the world folder and the skeld world file
+    world_dir = os.path.join(pkg_john_robot_path, 'world')
+    skeld_world = os.path.join(world_dir, 'skeld.sdf')
     
     # Process URDF to replace mesh paths with absolute file URIs
     def process_urdf_content():
@@ -95,14 +98,11 @@ def generate_launch_description():
         }]
     )
     
-    # Set Gazebo resource path
-    pkg_john_robot_path = get_package_share_directory('john_robot')
-    
-    # Set environment variable for Gazebo to find meshes
+    # Set Gazebo resource path (include both urdf meshes and world folder so SDF file can reference local meshes)
     urdf_path = os.path.join(pkg_john_robot_path, 'urdf')
     set_gz_resource_path = SetEnvironmentVariable(
         name='GZ_SIM_RESOURCE_PATH',
-        value=urdf_path
+        value=urdf_path + ':' + world_dir
     )
     
     # Also set the ROS package path
@@ -117,7 +117,8 @@ def generate_launch_description():
             PathJoinSubstitution([pkg_ros_gz_sim, 'launch', 'gz_sim.launch.py'])
         ]),
         launch_arguments={
-            'gz_args': '-v 4 empty.sdf'
+            # Pass absolute path to the skeld world so Gazebo loads it
+            'gz_args': f"-v 4 {skeld_world}"
         }.items()
     )
     
